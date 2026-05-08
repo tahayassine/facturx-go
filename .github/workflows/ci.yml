@@ -45,7 +45,10 @@ jobs:
           cache: true
       - uses: golangci/golangci-lint-action@v6
         with:
-          version: v1.61
+          # Pinned to a release that supports the Go 1.23 / 1.24 toolchain
+          # (older versions fail with "unsupported version: 2" on newer stdlib
+          # export data).
+          version: v1.64.8
           args: --timeout=5m
 
   build:
