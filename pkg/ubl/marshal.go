@@ -386,10 +386,10 @@ func allowanceChargeToUBL(dac en16931.DocumentAllowanceCharge, currency string) 
 		indicator = "true"
 	}
 	ac := AllowanceCharge{
-		ChargeIndicator:          indicator,
-		AllowanceChargeReason:    dac.Reason,
+		ChargeIndicator:           indicator,
+		AllowanceChargeReason:     dac.Reason,
 		AllowanceChargeReasonCode: dac.ReasonCode,
-		Amount:                   Amount{Value: centsToString(dac.Amount), CurrencyID: currency},
+		Amount:                    Amount{Value: centsToString(dac.Amount), CurrencyID: currency},
 		TaxCategory: TaxCategory{
 			ID:        string(dac.TaxCategoryCode),
 			Percent:   rateBasisPointsToString(dac.TaxRate),
@@ -412,10 +412,10 @@ func lineAllowanceChargeToUBL(lac en16931.LineAllowanceCharge, currency string) 
 		indicator = "true"
 	}
 	ac := AllowanceCharge{
-		ChargeIndicator:          indicator,
-		AllowanceChargeReason:    lac.Reason,
+		ChargeIndicator:           indicator,
+		AllowanceChargeReason:     lac.Reason,
 		AllowanceChargeReasonCode: lac.ReasonCode,
-		Amount:                   Amount{Value: centsToString(lac.Amount), CurrencyID: currency},
+		Amount:                    Amount{Value: centsToString(lac.Amount), CurrencyID: currency},
 	}
 	if lac.BaseAmount != nil {
 		a := Amount{Value: centsToString(*lac.BaseAmount), CurrencyID: currency}

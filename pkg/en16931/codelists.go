@@ -4,14 +4,14 @@ package en16931
 type InvoiceTypeCode string
 
 const (
-	TypeCommercialInvoice      InvoiceTypeCode = "380"
-	TypeCreditNote             InvoiceTypeCode = "381"
-	TypeDebitNote              InvoiceTypeCode = "383"
-	TypeCorrectedInvoice       InvoiceTypeCode = "384"
-	TypePrepaymentInvoice      InvoiceTypeCode = "386"
-	TypeSelfBilledInvoice      InvoiceTypeCode = "389"
-	TypeSelfBilledCreditNote   InvoiceTypeCode = "261"
-	TypeInvoiceInfoForAcct     InvoiceTypeCode = "751"
+	TypeCommercialInvoice    InvoiceTypeCode = "380"
+	TypeCreditNote           InvoiceTypeCode = "381"
+	TypeDebitNote            InvoiceTypeCode = "383"
+	TypeCorrectedInvoice     InvoiceTypeCode = "384"
+	TypePrepaymentInvoice    InvoiceTypeCode = "386"
+	TypeSelfBilledInvoice    InvoiceTypeCode = "389"
+	TypeSelfBilledCreditNote InvoiceTypeCode = "261"
+	TypeInvoiceInfoForAcct   InvoiceTypeCode = "751"
 )
 
 // ValidInvoiceTypeCodes contains all valid EN 16931 invoice type codes.
@@ -30,15 +30,15 @@ var ValidInvoiceTypeCodes = map[InvoiceTypeCode]bool{
 type TaxCategoryCode string
 
 const (
-	TaxStandardRate      TaxCategoryCode = "S"  // Standard rate
-	TaxZeroRate          TaxCategoryCode = "Z"  // Zero rated goods
-	TaxExempt            TaxCategoryCode = "E"  // Exempt from tax
-	TaxReverseCharge     TaxCategoryCode = "AE" // VAT reverse charge
-	TaxIntraEU           TaxCategoryCode = "K"  // Intra-community supply
-	TaxExportOutsideEU   TaxCategoryCode = "G"  // Free export / outside EU
-	TaxOutsideScope      TaxCategoryCode = "O"  // Services outside scope
-	TaxCanaryIslands     TaxCategoryCode = "L"  // Canary Islands indirect tax (IGIC)
-	TaxCeutaMelilla      TaxCategoryCode = "M"  // Tax for Ceuta and Melilla (IPSI)
+	TaxStandardRate    TaxCategoryCode = "S"  // Standard rate
+	TaxZeroRate        TaxCategoryCode = "Z"  // Zero rated goods
+	TaxExempt          TaxCategoryCode = "E"  // Exempt from tax
+	TaxReverseCharge   TaxCategoryCode = "AE" // VAT reverse charge
+	TaxIntraEU         TaxCategoryCode = "K"  // Intra-community supply
+	TaxExportOutsideEU TaxCategoryCode = "G"  // Free export / outside EU
+	TaxOutsideScope    TaxCategoryCode = "O"  // Services outside scope
+	TaxCanaryIslands   TaxCategoryCode = "L"  // Canary Islands indirect tax (IGIC)
+	TaxCeutaMelilla    TaxCategoryCode = "M"  // Tax for Ceuta and Melilla (IPSI)
 )
 
 // ValidTaxCategoryCodes contains all valid EN 16931 tax category codes.
@@ -130,29 +130,29 @@ const (
 type UnitCode string
 
 const (
-	UnitPiece    UnitCode = "C62" // One (piece)
-	UnitHour     UnitCode = "HUR"
-	UnitDay      UnitCode = "DAY"
-	UnitMonth    UnitCode = "MON"
-	UnitYear     UnitCode = "ANN"
-	UnitKilogram UnitCode = "KGM"
-	UnitGram     UnitCode = "GRM"
-	UnitMeter    UnitCode = "MTR"
-	UnitKilometer UnitCode = "KMT"
-	UnitLiter    UnitCode = "LTR"
+	UnitPiece       UnitCode = "C62" // One (piece)
+	UnitHour        UnitCode = "HUR"
+	UnitDay         UnitCode = "DAY"
+	UnitMonth       UnitCode = "MON"
+	UnitYear        UnitCode = "ANN"
+	UnitKilogram    UnitCode = "KGM"
+	UnitGram        UnitCode = "GRM"
+	UnitMeter       UnitCode = "MTR"
+	UnitKilometer   UnitCode = "KMT"
+	UnitLiter       UnitCode = "LTR"
 	UnitSquareMeter UnitCode = "MTK"
 	UnitCubicMeter  UnitCode = "MTQ"
-	UnitTonne    UnitCode = "TNE"
-	UnitSet      UnitCode = "SET"
-	UnitPack     UnitCode = "PK"
-	UnitMinute   UnitCode = "MIN"
-	UnitSecond   UnitCode = "SEC"
+	UnitTonne       UnitCode = "TNE"
+	UnitSet         UnitCode = "SET"
+	UnitPack        UnitCode = "PK"
+	UnitMinute      UnitCode = "MIN"
+	UnitSecond      UnitCode = "SEC"
 )
 
 // French-specific VAT rates (in basis points: 2000 = 20.00%).
 const (
-	FRVATNormal      = 2000 // 20.00% - taux normal
+	FRVATNormal       = 2000 // 20.00% - taux normal
 	FRVATIntermediate = 1000 // 10.00% - taux intermédiaire
-	FRVATReduced     = 550  //  5.50% - taux réduit
+	FRVATReduced      = 550  //  5.50% - taux réduit
 	FRVATSuperReduced = 210  //  2.10% - taux particulier
 )

@@ -133,10 +133,10 @@ func removeDuplicateNS(s string) string {
 
 func toCII(inv *en16931.Invoice) (*CrossIndustryInvoice, error) {
 	doc := &CrossIndustryInvoice{
-		NSrsm: NSrsm,
-		NSram: NSram,
+		NSrsm:  NSrsm,
+		NSram:  NSram,
 		NSqudt: NSqudt,
-		NSudt: NSudt,
+		NSudt:  NSudt,
 	}
 
 	doc.ExchangedDocumentContext = ExchangedDocumentContext{
@@ -151,8 +151,8 @@ func toCII(inv *en16931.Invoice) (*CrossIndustryInvoice, error) {
 	}
 
 	doc.ExchangedDocument = ExchangedDocument{
-		ID:       inv.Number,
-		TypeCode: string(inv.TypeCode),
+		ID:            inv.Number,
+		TypeCode:      string(inv.TypeCode),
 		IssueDateTime: dateTimeToCII(inv.IssueDate),
 	}
 	for _, n := range inv.Notes {
@@ -170,7 +170,7 @@ func toCII(inv *en16931.Invoice) (*CrossIndustryInvoice, error) {
 
 	if inv.SellerTaxRepresentative != nil {
 		tp := &TradeParty{
-			Name: inv.SellerTaxRepresentative.Name,
+			Name:               inv.SellerTaxRepresentative.Name,
 			PostalTradeAddress: addressToCII(inv.SellerTaxRepresentative.Address),
 			SpecifiedTaxRegistration: []TaxRegistration{
 				{ID: IDType{Value: inv.SellerTaxRepresentative.VATIdentifier, SchemeID: "VA"}},
@@ -286,13 +286,13 @@ func toCII(inv *en16931.Invoice) (*CrossIndustryInvoice, error) {
 
 	for _, tb := range inv.TaxBreakdown {
 		tt := TradeTax{
-			CalculatedAmount:    amountToCII(tb.TaxAmount),
-			TypeCode:            "VAT",
-			BasisAmount:         amountToCII(tb.TaxableAmount),
-			CategoryCode:        string(tb.CategoryCode),
+			CalculatedAmount:      amountToCII(tb.TaxAmount),
+			TypeCode:              "VAT",
+			BasisAmount:           amountToCII(tb.TaxableAmount),
+			CategoryCode:          string(tb.CategoryCode),
 			RateApplicablePercent: rateBasisPointsToString(tb.Rate),
-			ExemptionReason:     tb.ExemptionReason,
-			ExemptionReasonCode: tb.ExemptionReasonCode,
+			ExemptionReason:       tb.ExemptionReason,
+			ExemptionReasonCode:   tb.ExemptionReasonCode,
 		}
 		settlement.ApplicableTradeTax = append(settlement.ApplicableTradeTax, tt)
 	}
@@ -317,10 +317,10 @@ func toCII(inv *en16931.Invoice) (*CrossIndustryInvoice, error) {
 	}
 
 	ms := MonetarySummation{
-		LineTotalAmount:  amountToCII(inv.Totals.LineTotalAmount),
+		LineTotalAmount:     amountToCII(inv.Totals.LineTotalAmount),
 		TaxBasisTotalAmount: amountToCII(inv.Totals.TaxExclusiveAmount),
-		GrandTotalAmount: amountToCII(inv.Totals.TaxInclusiveAmount),
-		DuePayableAmount: amountToCII(inv.Totals.DueAmount),
+		GrandTotalAmount:    amountToCII(inv.Totals.TaxInclusiveAmount),
+		DuePayableAmount:    amountToCII(inv.Totals.DueAmount),
 	}
 	if inv.Totals.AllowanceTotalAmount != 0 {
 		a := amountToCII(inv.Totals.AllowanceTotalAmount)
@@ -373,10 +373,10 @@ func toCII(inv *en16931.Invoice) (*CrossIndustryInvoice, error) {
 	}
 
 	doc.SupplyChainTradeTransaction = SupplyChainTradeTransaction{
-		Lines:                               lines,
-		ApplicableHeaderTradeAgreement:      agreement,
-		ApplicableHeaderTradeDelivery:       delivery,
-		ApplicableHeaderTradeSettlement:     settlement,
+		Lines:                           lines,
+		ApplicableHeaderTradeAgreement:  agreement,
+		ApplicableHeaderTradeDelivery:   delivery,
+		ApplicableHeaderTradeSettlement: settlement,
 	}
 
 	return doc, nil
@@ -441,8 +441,8 @@ func addressToCII(a en16931.PostalAddress) TradeAddress {
 		LineOne:                a.Line1,
 		LineTwo:                a.Line2,
 		LineThree:              a.Line3,
-		CityName:              a.City,
-		CountryID:             string(a.CountryCode),
+		CityName:               a.City,
+		CountryID:              string(a.CountryCode),
 		CountrySubDivisionName: a.CountrySubdivision,
 	}
 }

@@ -21,9 +21,9 @@ func Decode(data []byte) (*en16931.Invoice, error) {
 
 func fromUBL(doc *Invoice) (*en16931.Invoice, error) {
 	inv := &en16931.Invoice{
-		Number:       doc.ID,
-		TypeCode:     en16931.InvoiceTypeCode(doc.InvoiceTypeCode),
-		CurrencyCode: en16931.CurrencyCode(doc.DocumentCurrencyCode),
+		Number:         doc.ID,
+		TypeCode:       en16931.InvoiceTypeCode(doc.InvoiceTypeCode),
+		CurrencyCode:   en16931.CurrencyCode(doc.DocumentCurrencyCode),
 		BuyerReference: doc.BuyerReference,
 		AccountingCost: doc.AccountingCost,
 	}
@@ -67,7 +67,7 @@ func fromUBL(doc *Invoice) (*en16931.Invoice, error) {
 	if doc.PayeeParty != nil {
 		p := partyFromUBL(*doc.PayeeParty)
 		inv.Payee = &en16931.PayeeParty{
-			Name:              p.Name,
+			Name:                p.Name,
 			LegalRegistrationID: p.LegalRegistrationID,
 		}
 		if len(p.Identifiers) > 0 {
@@ -141,8 +141,8 @@ func fromUBL(doc *Invoice) (*en16931.Invoice, error) {
 	if len(doc.PaymentMeans) > 0 {
 		pm := doc.PaymentMeans[0]
 		pi := &en16931.PaymentInstructions{
-			TypeCode:             en16931.PaymentMeansCode(pm.PaymentMeansCode),
-			Text:                 pm.InstructionNote,
+			TypeCode:              en16931.PaymentMeansCode(pm.PaymentMeansCode),
+			Text:                  pm.InstructionNote,
 			RemittanceInformation: pm.PaymentID,
 		}
 		if pm.PayeeFinancialAccount != nil {
@@ -299,11 +299,11 @@ func addressFromUBL(a Address) en16931.PostalAddress {
 
 func lineFromUBL(l InvoiceLine) en16931.InvoiceLine {
 	il := en16931.InvoiceLine{
-		ID:       l.ID,
-		Note:     l.Note,
-		Quantity: en16931.Decimal(l.InvoicedQuantity.Value),
-		UnitCode: en16931.UnitCode(l.InvoicedQuantity.UnitCode),
-		NetAmount: parseAmountCents(l.LineExtensionAmount.Value),
+		ID:             l.ID,
+		Note:           l.Note,
+		Quantity:       en16931.Decimal(l.InvoicedQuantity.Value),
+		UnitCode:       en16931.UnitCode(l.InvoicedQuantity.UnitCode),
+		NetAmount:      parseAmountCents(l.LineExtensionAmount.Value),
 		AccountingCost: l.AccountingCost,
 		Item: en16931.ItemInfo{
 			Name:        l.Item.Name,

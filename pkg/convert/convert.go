@@ -20,10 +20,10 @@ func jsonDecode(data []byte, v any) error {
 type Format string
 
 const (
-	FormatCII      Format = "cii"
-	FormatUBL      Format = "ubl"
-	FormatFacturX  Format = "facturx"
-	FormatJSON     Format = "json"
+	FormatCII     Format = "cii"
+	FormatUBL     Format = "ubl"
+	FormatFacturX Format = "facturx"
+	FormatJSON    Format = "json"
 )
 
 // ParseFormat normalizes a format string.

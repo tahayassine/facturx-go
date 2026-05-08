@@ -436,7 +436,7 @@ func TestPDF_WriteVisualSamples(t *testing.T) {
 	}
 
 	outDir := "/tmp/facturx-visual"
-	if err := os.MkdirAll(outDir, 0755); err != nil {
+	if err := os.MkdirAll(outDir, 0o755); err != nil {
 		t.Fatalf("mkdir: %v", err)
 	}
 
@@ -512,7 +512,7 @@ func TestPDF_WriteVisualSamples(t *testing.T) {
 			continue
 		}
 		path := filepath.Join(outDir, tc.name+".pdf")
-		if err := os.WriteFile(path, pdf, 0644); err != nil {
+		if err := os.WriteFile(path, pdf, 0o644); err != nil {
 			t.Errorf("%s: write: %v", tc.name, err)
 			continue
 		}

@@ -275,19 +275,19 @@ func sampleInvoice() *en16931.Invoice {
 		PaymentInstructions: &en16931.PaymentInstructions{
 			TypeCode: en16931.PaymentSEPACreditTrans,
 			CreditTransfers: []en16931.CreditTransfer{{
-				AccountID:       "FR7630001007941234567890185",
-				AccountName:     "Acme SAS",
+				AccountID:         "FR7630001007941234567890185",
+				AccountName:       "Acme SAS",
 				ServiceProviderID: "BDFEFRPP",
 			}},
 		},
 		PaymentTerms: "Paiement à 30 jours",
 		Lines: []en16931.InvoiceLine{
 			{
-				ID:       "1",
-				Quantity: "10",
-				UnitCode: en16931.UnitPiece,
+				ID:        "1",
+				Quantity:  "10",
+				UnitCode:  en16931.UnitPiece,
 				NetAmount: 100000,
-				Price: en16931.PriceDetails{NetPrice: 10000},
+				Price:     en16931.PriceDetails{NetPrice: 10000},
 				Tax: en16931.LineTax{
 					CategoryCode: en16931.TaxStandardRate,
 					Rate:         en16931.FRVATNormal,
@@ -298,11 +298,11 @@ func sampleInvoice() *en16931.Invoice {
 				},
 			},
 			{
-				ID:       "2",
-				Quantity: "5",
-				UnitCode: en16931.UnitHour,
+				ID:        "2",
+				Quantity:  "5",
+				UnitCode:  en16931.UnitHour,
 				NetAmount: 50000,
-				Price: en16931.PriceDetails{NetPrice: 10000},
+				Price:     en16931.PriceDetails{NetPrice: 10000},
 				Tax: en16931.LineTax{
 					CategoryCode: en16931.TaxStandardRate,
 					Rate:         en16931.FRVATNormal,

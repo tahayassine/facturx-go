@@ -423,9 +423,9 @@ func lineFromCII(line SupplyChainTradeLineItem) (*en16931.InvoiceLine, error) {
 
 	for _, ac := range line.SpecifiedLineTradeSettlement.SpecifiedTradeAllowanceCharge {
 		lac := en16931.LineAllowanceCharge{
-			IsCharge: ac.ChargeIndicator.Indicator,
-			Amount:   parseAmountCents(ac.ActualAmount.Value),
-			Reason:   ac.Reason,
+			IsCharge:   ac.ChargeIndicator.Indicator,
+			Amount:     parseAmountCents(ac.ActualAmount.Value),
+			Reason:     ac.Reason,
 			ReasonCode: ac.ReasonCode,
 		}
 		if ac.BasisAmount != nil {

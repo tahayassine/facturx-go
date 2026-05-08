@@ -18,41 +18,41 @@ type Invoice struct {
 	NSCBC   string   `xml:"xmlns:cbc,attr"`
 	NSCEC   string   `xml:"xmlns:ext,attr,omitempty"`
 
-	CustomizationID string `xml:"cbc:CustomizationID"`
-	ProfileID       string `xml:"cbc:ProfileID,omitempty"`
-	ID              string `xml:"cbc:ID"`
-	IssueDate       string `xml:"cbc:IssueDate"`
-	DueDate         string `xml:"cbc:DueDate,omitempty"`
-	InvoiceTypeCode string `xml:"cbc:InvoiceTypeCode"`
-	Note            []string `xml:"cbc:Note,omitempty"`
-	TaxPointDate    string `xml:"cbc:TaxPointDate,omitempty"`
-	DocumentCurrencyCode string `xml:"cbc:DocumentCurrencyCode"`
-	TaxCurrencyCode      string `xml:"cbc:TaxCurrencyCode,omitempty"`
-	AccountingCost       string `xml:"cbc:AccountingCost,omitempty"`
-	BuyerReference       string `xml:"cbc:BuyerReference,omitempty"`
+	CustomizationID      string   `xml:"cbc:CustomizationID"`
+	ProfileID            string   `xml:"cbc:ProfileID,omitempty"`
+	ID                   string   `xml:"cbc:ID"`
+	IssueDate            string   `xml:"cbc:IssueDate"`
+	DueDate              string   `xml:"cbc:DueDate,omitempty"`
+	InvoiceTypeCode      string   `xml:"cbc:InvoiceTypeCode"`
+	Note                 []string `xml:"cbc:Note,omitempty"`
+	TaxPointDate         string   `xml:"cbc:TaxPointDate,omitempty"`
+	DocumentCurrencyCode string   `xml:"cbc:DocumentCurrencyCode"`
+	TaxCurrencyCode      string   `xml:"cbc:TaxCurrencyCode,omitempty"`
+	AccountingCost       string   `xml:"cbc:AccountingCost,omitempty"`
+	BuyerReference       string   `xml:"cbc:BuyerReference,omitempty"`
 
-	InvoicePeriod       *Period              `xml:"cac:InvoicePeriod,omitempty"`
-	OrderReference      *OrderReference      `xml:"cac:OrderReference,omitempty"`
-	BillingReference    []BillingReference   `xml:"cac:BillingReference,omitempty"`
-	DespatchDocumentReference *DocumentReference `xml:"cac:DespatchDocumentReference,omitempty"`
-	ReceiptDocumentReference  *DocumentReference `xml:"cac:ReceiptDocumentReference,omitempty"`
-	OriginatorDocumentReference *DocumentReference `xml:"cac:OriginatorDocumentReference,omitempty"`
-	ContractDocumentReference   *DocumentReference `xml:"cac:ContractDocumentReference,omitempty"`
+	InvoicePeriod               *Period                       `xml:"cac:InvoicePeriod,omitempty"`
+	OrderReference              *OrderReference               `xml:"cac:OrderReference,omitempty"`
+	BillingReference            []BillingReference            `xml:"cac:BillingReference,omitempty"`
+	DespatchDocumentReference   *DocumentReference            `xml:"cac:DespatchDocumentReference,omitempty"`
+	ReceiptDocumentReference    *DocumentReference            `xml:"cac:ReceiptDocumentReference,omitempty"`
+	OriginatorDocumentReference *DocumentReference            `xml:"cac:OriginatorDocumentReference,omitempty"`
+	ContractDocumentReference   *DocumentReference            `xml:"cac:ContractDocumentReference,omitempty"`
 	AdditionalDocumentReference []AdditionalDocumentReference `xml:"cac:AdditionalDocumentReference,omitempty"`
-	ProjectReference            *ProjectReference `xml:"cac:ProjectReference,omitempty"`
+	ProjectReference            *ProjectReference             `xml:"cac:ProjectReference,omitempty"`
 
 	AccountingSupplierParty AccountingParty `xml:"cac:AccountingSupplierParty"`
 	AccountingCustomerParty AccountingParty `xml:"cac:AccountingCustomerParty"`
 	PayeeParty              *Party          `xml:"cac:PayeeParty,omitempty"`
 	TaxRepresentativeParty  *Party          `xml:"cac:TaxRepresentativeParty,omitempty"`
 
-	Delivery          *Delivery         `xml:"cac:Delivery,omitempty"`
-	PaymentMeans      []PaymentMeans    `xml:"cac:PaymentMeans,omitempty"`
-	PaymentTerms      *PaymentTerms     `xml:"cac:PaymentTerms,omitempty"`
-	AllowanceCharge   []AllowanceCharge `xml:"cac:AllowanceCharge,omitempty"`
-	TaxTotal          []TaxTotal        `xml:"cac:TaxTotal"`
-	LegalMonetaryTotal MonetaryTotal    `xml:"cac:LegalMonetaryTotal"`
-	InvoiceLine       []InvoiceLine     `xml:"cac:InvoiceLine"`
+	Delivery           *Delivery         `xml:"cac:Delivery,omitempty"`
+	PaymentMeans       []PaymentMeans    `xml:"cac:PaymentMeans,omitempty"`
+	PaymentTerms       *PaymentTerms     `xml:"cac:PaymentTerms,omitempty"`
+	AllowanceCharge    []AllowanceCharge `xml:"cac:AllowanceCharge,omitempty"`
+	TaxTotal           []TaxTotal        `xml:"cac:TaxTotal"`
+	LegalMonetaryTotal MonetaryTotal     `xml:"cac:LegalMonetaryTotal"`
+	InvoiceLine        []InvoiceLine     `xml:"cac:InvoiceLine"`
 }
 
 // Period represents a date range.
@@ -64,8 +64,8 @@ type Period struct {
 
 // OrderReference holds a purchase order reference.
 type OrderReference struct {
-	ID            string `xml:"cbc:ID"`
-	SalesOrderID  string `xml:"cbc:SalesOrderID,omitempty"`
+	ID           string `xml:"cbc:ID"`
+	SalesOrderID string `xml:"cbc:SalesOrderID,omitempty"`
 }
 
 // BillingReference references a preceding invoice.
@@ -81,16 +81,16 @@ type DocumentReference struct {
 
 // AdditionalDocumentReference holds supporting documents.
 type AdditionalDocumentReference struct {
-	ID                  string       `xml:"cbc:ID"`
-	DocumentTypeCode    string       `xml:"cbc:DocumentTypeCode,omitempty"`
-	DocumentDescription string       `xml:"cbc:DocumentDescription,omitempty"`
-	Attachment          *Attachment  `xml:"cac:Attachment,omitempty"`
+	ID                  string      `xml:"cbc:ID"`
+	DocumentTypeCode    string      `xml:"cbc:DocumentTypeCode,omitempty"`
+	DocumentDescription string      `xml:"cbc:DocumentDescription,omitempty"`
+	Attachment          *Attachment `xml:"cac:Attachment,omitempty"`
 }
 
 // Attachment holds embedded or external content.
 type Attachment struct {
 	EmbeddedDocumentBinaryObject *BinaryObject      `xml:"cbc:EmbeddedDocumentBinaryObject,omitempty"`
-	ExternalReference            *ExternalReference  `xml:"cac:ExternalReference,omitempty"`
+	ExternalReference            *ExternalReference `xml:"cac:ExternalReference,omitempty"`
 }
 
 // BinaryObject holds base64 content.
@@ -117,13 +117,13 @@ type AccountingParty struct {
 
 // Party represents a UBL party.
 type Party struct {
-	EndpointID       *IDWithScheme       `xml:"cbc:EndpointID,omitempty"`
+	EndpointID          *IDWithScheme         `xml:"cbc:EndpointID,omitempty"`
 	PartyIdentification []PartyIdentification `xml:"cac:PartyIdentification,omitempty"`
-	PartyName        *PartyName           `xml:"cac:PartyName,omitempty"`
-	PostalAddress    Address              `xml:"cac:PostalAddress"`
-	PartyTaxScheme   []PartyTaxScheme     `xml:"cac:PartyTaxScheme,omitempty"`
-	PartyLegalEntity *PartyLegalEntity    `xml:"cac:PartyLegalEntity,omitempty"`
-	Contact          *Contact             `xml:"cac:Contact,omitempty"`
+	PartyName           *PartyName            `xml:"cac:PartyName,omitempty"`
+	PostalAddress       Address               `xml:"cac:PostalAddress"`
+	PartyTaxScheme      []PartyTaxScheme      `xml:"cac:PartyTaxScheme,omitempty"`
+	PartyLegalEntity    *PartyLegalEntity     `xml:"cac:PartyLegalEntity,omitempty"`
+	Contact             *Contact              `xml:"cac:Contact,omitempty"`
 }
 
 // IDWithScheme is an ID with schemeID attribute.
@@ -144,13 +144,13 @@ type PartyName struct {
 
 // Address represents a UBL postal address.
 type Address struct {
-	StreetName           string   `xml:"cbc:StreetName,omitempty"`
-	AdditionalStreetName string   `xml:"cbc:AdditionalStreetName,omitempty"`
-	CityName             string   `xml:"cbc:CityName,omitempty"`
-	PostalZone           string   `xml:"cbc:PostalZone,omitempty"`
-	CountrySubentity     string   `xml:"cbc:CountrySubentity,omitempty"`
+	StreetName           string        `xml:"cbc:StreetName,omitempty"`
+	AdditionalStreetName string        `xml:"cbc:AdditionalStreetName,omitempty"`
+	CityName             string        `xml:"cbc:CityName,omitempty"`
+	PostalZone           string        `xml:"cbc:PostalZone,omitempty"`
+	CountrySubentity     string        `xml:"cbc:CountrySubentity,omitempty"`
 	AddressLine          []AddressLine `xml:"cac:AddressLine,omitempty"`
-	Country              Country  `xml:"cac:Country"`
+	Country              Country       `xml:"cac:Country"`
 }
 
 // AddressLine holds a third address line.
@@ -176,9 +176,9 @@ type TaxScheme struct {
 
 // PartyLegalEntity holds legal registration info.
 type PartyLegalEntity struct {
-	RegistrationName       string       `xml:"cbc:RegistrationName"`
-	CompanyID              *IDWithScheme `xml:"cbc:CompanyID,omitempty"`
-	CompanyLegalForm       string       `xml:"cbc:CompanyLegalForm,omitempty"`
+	RegistrationName string        `xml:"cbc:RegistrationName"`
+	CompanyID        *IDWithScheme `xml:"cbc:CompanyID,omitempty"`
+	CompanyLegalForm string        `xml:"cbc:CompanyLegalForm,omitempty"`
 }
 
 // Contact holds contact details.
@@ -190,7 +190,7 @@ type Contact struct {
 
 // Delivery holds delivery information.
 type Delivery struct {
-	ActualDeliveryDate string         `xml:"cbc:ActualDeliveryDate,omitempty"`
+	ActualDeliveryDate string            `xml:"cbc:ActualDeliveryDate,omitempty"`
 	DeliveryLocation   *DeliveryLocation `xml:"cac:DeliveryLocation,omitempty"`
 	DeliveryParty      *DeliveryParty    `xml:"cac:DeliveryParty,omitempty"`
 }
@@ -208,12 +208,12 @@ type DeliveryParty struct {
 
 // PaymentMeans represents BG-16.
 type PaymentMeans struct {
-	PaymentMeansCode       string                 `xml:"cbc:PaymentMeansCode"`
-	InstructionNote        string                 `xml:"cbc:InstructionNote,omitempty"`
-	PaymentID              string                 `xml:"cbc:PaymentID,omitempty"`
-	CardAccount            *CardAccount           `xml:"cac:CardAccount,omitempty"`
-	PayeeFinancialAccount  *FinancialAccount      `xml:"cac:PayeeFinancialAccount,omitempty"`
-	PaymentMandate         *PaymentMandate        `xml:"cac:PaymentMandate,omitempty"`
+	PaymentMeansCode      string            `xml:"cbc:PaymentMeansCode"`
+	InstructionNote       string            `xml:"cbc:InstructionNote,omitempty"`
+	PaymentID             string            `xml:"cbc:PaymentID,omitempty"`
+	CardAccount           *CardAccount      `xml:"cac:CardAccount,omitempty"`
+	PayeeFinancialAccount *FinancialAccount `xml:"cac:PayeeFinancialAccount,omitempty"`
+	PaymentMandate        *PaymentMandate   `xml:"cac:PaymentMandate,omitempty"`
 }
 
 // CardAccount holds payment card info.
@@ -225,8 +225,8 @@ type CardAccount struct {
 
 // FinancialAccount holds bank account info.
 type FinancialAccount struct {
-	ID                         string               `xml:"cbc:ID"`
-	Name                       string               `xml:"cbc:Name,omitempty"`
+	ID                         string                      `xml:"cbc:ID"`
+	Name                       string                      `xml:"cbc:Name,omitempty"`
 	FinancialInstitutionBranch *FinancialInstitutionBranch `xml:"cac:FinancialInstitutionBranch,omitempty"`
 }
 
@@ -237,8 +237,8 @@ type FinancialInstitutionBranch struct {
 
 // PaymentMandate holds direct debit info.
 type PaymentMandate struct {
-	ID                        string           `xml:"cbc:ID,omitempty"`
-	PayerFinancialAccount     *FinancialAccount `xml:"cac:PayerFinancialAccount,omitempty"`
+	ID                    string            `xml:"cbc:ID,omitempty"`
+	PayerFinancialAccount *FinancialAccount `xml:"cac:PayerFinancialAccount,omitempty"`
 }
 
 // PaymentTerms holds free-text payment terms.
@@ -248,22 +248,22 @@ type PaymentTerms struct {
 
 // AllowanceCharge represents a document level allowance or charge.
 type AllowanceCharge struct {
-	ChargeIndicator          string  `xml:"cbc:ChargeIndicator"`
-	AllowanceChargeReasonCode string `xml:"cbc:AllowanceChargeReasonCode,omitempty"`
-	AllowanceChargeReason    string  `xml:"cbc:AllowanceChargeReason,omitempty"`
-	MultiplierFactorNumeric  string  `xml:"cbc:MultiplierFactorNumeric,omitempty"`
-	Amount                   Amount  `xml:"cbc:Amount"`
-	BaseAmount               *Amount `xml:"cbc:BaseAmount,omitempty"`
-	TaxCategory              TaxCategory `xml:"cac:TaxCategory"`
+	ChargeIndicator           string      `xml:"cbc:ChargeIndicator"`
+	AllowanceChargeReasonCode string      `xml:"cbc:AllowanceChargeReasonCode,omitempty"`
+	AllowanceChargeReason     string      `xml:"cbc:AllowanceChargeReason,omitempty"`
+	MultiplierFactorNumeric   string      `xml:"cbc:MultiplierFactorNumeric,omitempty"`
+	Amount                    Amount      `xml:"cbc:Amount"`
+	BaseAmount                *Amount     `xml:"cbc:BaseAmount,omitempty"`
+	TaxCategory               TaxCategory `xml:"cac:TaxCategory"`
 }
 
 // TaxCategory holds VAT category info.
 type TaxCategory struct {
-	ID        string    `xml:"cbc:ID"`
-	Percent   string    `xml:"cbc:Percent,omitempty"`
-	TaxExemptionReasonCode string `xml:"cbc:TaxExemptionReasonCode,omitempty"`
-	TaxExemptionReason     string `xml:"cbc:TaxExemptionReason,omitempty"`
-	TaxScheme TaxScheme `xml:"cac:TaxScheme"`
+	ID                     string    `xml:"cbc:ID"`
+	Percent                string    `xml:"cbc:Percent,omitempty"`
+	TaxExemptionReasonCode string    `xml:"cbc:TaxExemptionReasonCode,omitempty"`
+	TaxExemptionReason     string    `xml:"cbc:TaxExemptionReason,omitempty"`
+	TaxScheme              TaxScheme `xml:"cac:TaxScheme"`
 }
 
 // TaxTotal holds the VAT total for the invoice.
@@ -293,17 +293,17 @@ type MonetaryTotal struct {
 
 // InvoiceLine represents one line item.
 type InvoiceLine struct {
-	ID                    string            `xml:"cbc:ID"`
-	Note                  string            `xml:"cbc:Note,omitempty"`
-	InvoicedQuantity      Quantity          `xml:"cbc:InvoicedQuantity"`
-	LineExtensionAmount   Amount            `xml:"cbc:LineExtensionAmount"`
-	AccountingCost        string            `xml:"cbc:AccountingCost,omitempty"`
-	InvoicePeriod         *Period           `xml:"cac:InvoicePeriod,omitempty"`
-	OrderLineReference    *OrderLineReference `xml:"cac:OrderLineReference,omitempty"`
-	DocumentReference     *DocumentReference `xml:"cac:DocumentReference,omitempty"`
-	AllowanceCharge       []AllowanceCharge `xml:"cac:AllowanceCharge,omitempty"`
-	Item                  Item              `xml:"cac:Item"`
-	Price                 Price             `xml:"cac:Price"`
+	ID                  string              `xml:"cbc:ID"`
+	Note                string              `xml:"cbc:Note,omitempty"`
+	InvoicedQuantity    Quantity            `xml:"cbc:InvoicedQuantity"`
+	LineExtensionAmount Amount              `xml:"cbc:LineExtensionAmount"`
+	AccountingCost      string              `xml:"cbc:AccountingCost,omitempty"`
+	InvoicePeriod       *Period             `xml:"cac:InvoicePeriod,omitempty"`
+	OrderLineReference  *OrderLineReference `xml:"cac:OrderLineReference,omitempty"`
+	DocumentReference   *DocumentReference  `xml:"cac:DocumentReference,omitempty"`
+	AllowanceCharge     []AllowanceCharge   `xml:"cac:AllowanceCharge,omitempty"`
+	Item                Item                `xml:"cac:Item"`
+	Price               Price               `xml:"cac:Price"`
 }
 
 // OrderLineReference references a purchase order line.
@@ -313,15 +313,15 @@ type OrderLineReference struct {
 
 // Item describes the invoiced item.
 type Item struct {
-	Description                string                     `xml:"cbc:Description,omitempty"`
-	Name                       string                     `xml:"cbc:Name"`
-	BuyersItemIdentification   *ItemIdentification        `xml:"cac:BuyersItemIdentification,omitempty"`
-	SellersItemIdentification  *ItemIdentification        `xml:"cac:SellersItemIdentification,omitempty"`
-	StandardItemIdentification *IDWithSchemeContainer     `xml:"cac:StandardItemIdentification,omitempty"`
-	OriginCountry              *Country                   `xml:"cac:OriginCountry,omitempty"`
-	CommodityClassification    []CommodityClassification  `xml:"cac:CommodityClassification,omitempty"`
-	ClassifiedTaxCategory      TaxCategory                `xml:"cac:ClassifiedTaxCategory"`
-	AdditionalItemProperty     []AdditionalItemProperty   `xml:"cac:AdditionalItemProperty,omitempty"`
+	Description                string                    `xml:"cbc:Description,omitempty"`
+	Name                       string                    `xml:"cbc:Name"`
+	BuyersItemIdentification   *ItemIdentification       `xml:"cac:BuyersItemIdentification,omitempty"`
+	SellersItemIdentification  *ItemIdentification       `xml:"cac:SellersItemIdentification,omitempty"`
+	StandardItemIdentification *IDWithSchemeContainer    `xml:"cac:StandardItemIdentification,omitempty"`
+	OriginCountry              *Country                  `xml:"cac:OriginCountry,omitempty"`
+	CommodityClassification    []CommodityClassification `xml:"cac:CommodityClassification,omitempty"`
+	ClassifiedTaxCategory      TaxCategory               `xml:"cac:ClassifiedTaxCategory"`
+	AdditionalItemProperty     []AdditionalItemProperty  `xml:"cac:AdditionalItemProperty,omitempty"`
 }
 
 // ItemIdentification holds an item ID.
@@ -347,8 +347,8 @@ type AdditionalItemProperty struct {
 
 // Price holds unit price details.
 type Price struct {
-	PriceAmount   Amount            `xml:"cbc:PriceAmount"`
-	BaseQuantity  *Quantity         `xml:"cbc:BaseQuantity,omitempty"`
+	PriceAmount     Amount           `xml:"cbc:PriceAmount"`
+	BaseQuantity    *Quantity        `xml:"cbc:BaseQuantity,omitempty"`
 	AllowanceCharge *AllowanceCharge `xml:"cac:AllowanceCharge,omitempty"`
 }
 

@@ -491,8 +491,8 @@ type InvoiceLine struct {
 
 // LineAllowanceCharge represents BG-27 (allowance) or BG-28 (charge).
 type LineAllowanceCharge struct {
-	IsCharge bool   `json:"is_charge"`
-	Amount   int64  `json:"amount"`
+	IsCharge   bool   `json:"is_charge"`
+	Amount     int64  `json:"amount"`
 	BaseAmount *int64 `json:"base_amount,omitempty"`
 	Percentage *int   `json:"percentage,omitempty"`
 	Reason     string `json:"reason,omitempty"`

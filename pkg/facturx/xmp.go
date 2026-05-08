@@ -11,15 +11,15 @@ import (
 // xmpData drives the XMP packet template. Fields are HTML-escaped on insertion
 // so they never break the surrounding XML structure.
 type xmpData struct {
-	Title           string
-	InvoiceNumber   string
-	Producer        string
-	CreatorTool     string
-	CreateDate      string
-	ConformanceLvl  string // "MINIMUM" / "BASIC WL" / "BASIC" / "EN 16931" / "EXTENDED"
-	DocumentType    string // "INVOICE" or "ORDER"
-	DocumentFile    string // "factur-x.xml"
-	Version         string // "1.0"
+	Title          string
+	InvoiceNumber  string
+	Producer       string
+	CreatorTool    string
+	CreateDate     string
+	ConformanceLvl string // "MINIMUM" / "BASIC WL" / "BASIC" / "EN 16931" / "EXTENDED"
+	DocumentType   string // "INVOICE" or "ORDER"
+	DocumentFile   string // "factur-x.xml"
+	Version        string // "1.0"
 }
 
 // generateXMP produces a PDF/A-3 + Factur-X compliant XMP metadata packet.

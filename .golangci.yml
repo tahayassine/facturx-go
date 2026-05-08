@@ -29,6 +29,9 @@ linters-settings:
       # G304 fires on os.Open with non-literal path. We accept this in CLI tools
       # where the user provides the path on purpose.
       - G304
+      # G306 wants WriteFile permissions <= 0600. Generated PDFs/XMLs are
+      # user-readable artefacts, 0644 is the correct permission for them.
+      - G306
 
   revive:
     rules:
@@ -50,8 +53,14 @@ linters-settings:
 
   gocritic:
     disabled-checks:
-      - ifElseChain    # we use if/else chains intentionally for readability
+      - ifElseChain     # we use if/else chains intentionally for readability
       - paramTypeCombine
+      # The marshal/unmarshal helpers pass invoice DTOs around by value on
+      # purpose — the structs are short-lived and never mutated. Switching
+      # the entire API to pointers would be invasive and offer no measurable
+      # gain (Go's escape analysis already keeps them on the stack).
+      - hugeParam
+      - rangeValCopy
     enabled-tags:
       - performance
       - style
