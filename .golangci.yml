@@ -23,12 +23,10 @@ linters:
 
 linters-settings:
   misspell:
-    # The library targets the French e-invoicing market and ships demo data
-    # in French. Tell misspell to leave French words alone — keeping the
-    # linter useful for actual English typos.
+    # Demo data and tests use French names like "Client Exemple SARL".
+    # Whitelist this so misspell does not rewrite it to "Example".
     ignore-words:
-      - exemple        # FR "Client Exemple SARL" demo name
-      - intermediaire  # FR adjective in code list comments
+      - exemple
 
   gosec:
     excludes:

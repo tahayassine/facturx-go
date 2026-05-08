@@ -151,8 +151,8 @@ const (
 
 // French-specific VAT rates (in basis points: 2000 = 20.00%).
 const (
-	FRVATNormal       = 2000 // 20.00% - taux normal
-	FRVATIntermediate = 1000 // 10.00% - taux intermédiaire
-	FRVATReduced      = 550  //  5.50% - taux réduit
-	FRVATSuperReduced = 210  //  2.10% - taux particulier
+	FRVATNormal       = 2000 // 20.00% - standard rate (taux normal)
+	FRVATIntermediate = 1000 // 10.00% - intermediate rate (taux 10%)
+	FRVATReduced      = 550  //  5.50% - reduced rate (taux reduit)
+	FRVATSuperReduced = 210  //  2.10% - super reduced rate (taux particulier)
 )
