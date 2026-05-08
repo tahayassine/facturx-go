@@ -43,11 +43,11 @@ jobs:
         with:
           go-version: "1.25"
           cache: true
-      - uses: golangci/golangci-lint-action@v8
+      - uses: golangci/golangci-lint-action@v6
         with:
-          # Pinned to a release that supports the Go 1.23 / 1.24 toolchain
-          # (older versions fail with "unsupported version: 2" on newer stdlib
-          # export data).
+          # v7+ of this action only drives golangci-lint v2.x. We still use
+          # v1.x because .golangci.yml is written against the v1 schema; a
+          # migration to v2 is a separate, larger piece of work.
           version: v1.64.8
           args: --timeout=5m
 
