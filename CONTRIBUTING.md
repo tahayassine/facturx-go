@@ -30,7 +30,7 @@ participating, you agree to uphold its terms.
 
 ### Prerequisites
 
-- **Go 1.24+** (`go version`)
+- **Go 1.25+** (`go version`)
 - **Git**
 
 ### Clone and build
