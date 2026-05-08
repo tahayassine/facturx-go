@@ -162,7 +162,7 @@ func cmdGenerate() {
 		}
 	}
 
-	if err := os.WriteFile(outFile, pdfData, 0644); err != nil {
+	if err := os.WriteFile(outFile, pdfData, 0o644); err != nil {
 		fmt.Fprintf(os.Stderr, "error writing file: %v\n", err)
 		os.Exit(1)
 	}

@@ -22,6 +22,14 @@ linters:
     - gosec          # security audit
 
 linters-settings:
+  misspell:
+    # The library targets the French e-invoicing market and ships demo data
+    # in French. Tell misspell to leave French words alone — keeping the
+    # linter useful for actual English typos.
+    ignore-words:
+      - exemple        # FR "Client Exemple SARL" demo name
+      - intermediaire  # FR adjective in code list comments
+
   gosec:
     excludes:
       # G104 (errcheck) is already covered by errcheck linter.

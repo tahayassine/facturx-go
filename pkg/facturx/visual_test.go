@@ -9,9 +9,10 @@ import (
 	"testing"
 	"time"
 
+	"golang.org/x/text/encoding/charmap"
+
 	"github.com/tahayassine/facturx-go/pkg/en16931"
 	"github.com/tahayassine/facturx-go/pkg/facturx"
-	"golang.org/x/text/encoding/charmap"
 )
 
 // sampleInvoice returns a fully-populated invoice for visual tests.
