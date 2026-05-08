@@ -14,9 +14,10 @@ coverage.out
 # Go
 vendor/
 
-# IDE
+# IDE / personal tooling (kept out of the public repo)
 .idea/
 .vscode/
+.claude/
 *.swp
 *.swo
 

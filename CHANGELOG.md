@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Validation against the official CEN Schematron
 - v0.1.0 publication on pkg.go.dev
 
-## [0.1.0] - TBD
+## [0.1.0] - 2026-05-08
 
 ### Added
 - Canonical EN 16931 invoice model (`pkg/en16931`) with all BT-* / BG-* fields.
