@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Security vulnerability
+    url: https://github.com/tahayassine/facturx-go/security/policy
+    about: Security issues must be reported privately. See SECURITY.md.
+  - name: 💬 Question / discussion
+    url: https://github.com/tahayassine/facturx-go/discussions
+    about: For open questions, usage feedback and general discussion.

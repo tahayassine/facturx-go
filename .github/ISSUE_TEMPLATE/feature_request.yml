@@ -1,0 +1,63 @@
+name: 💡 Feature request
+description: Propose a new feature or improvement
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this feature solve?
+      description: Describe the underlying need, not the solution yet.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: What implementation would you imagine?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Are there other approaches you thought about?
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Affected component
+      options:
+        - "pkg/en16931 (semantic model + validation)"
+        - "pkg/cii (CII XML)"
+        - "pkg/ubl (UBL XML)"
+        - "pkg/facturx (Factur-X PDF)"
+        - "pkg/convert (conversion)"
+        - "cmd/cli (CLI)"
+        - "Documentation"
+        - "Build / CI"
+        - "Other"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Perceived importance
+      options:
+        - "Critical (blocks my use case)"
+        - "High (strongly desired)"
+        - "Medium (useful but not urgent)"
+        - "Low (suggestion)"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have searched existing issues to make sure this feature is not already requested
+          required: true
+        - label: I am willing to contribute (code, tests, docs) — optional
