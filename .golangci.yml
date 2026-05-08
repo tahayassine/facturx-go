@@ -1,9 +1,5 @@
 run:
   timeout: 5m
-  # Targeted Go language version for the analysers. Our go.mod requires
-  # 1.25 only because of golang.org/x/text v0.37; the source itself does
-  # not use any 1.25-specific feature and golangci-lint v1.64.8 ships
-  # analysers built with Go 1.24.
   go: "1.24"
 
 linters:
