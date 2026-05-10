@@ -3,7 +3,6 @@ package cii
 import (
 	"encoding/xml"
 	"fmt"
-	"strconv"
 	"strings"
 	"time"
 
@@ -318,9 +317,10 @@ func partyFromCII(tp TradeParty) en16931.Party {
 	}
 
 	for _, tr := range tp.SpecifiedTaxRegistration {
-		if tr.ID.SchemeID == "VA" {
+		switch tr.ID.SchemeID {
+		case "VA":
 			p.VATIdentifier = tr.ID.Value
-		} else if tr.ID.SchemeID == "FC" {
+		case "FC":
 			p.TaxRegistrationID = tr.ID.Value
 		}
 	}
@@ -512,25 +512,9 @@ func parseCIIDate(dt DateTime) (time.Time, error) {
 }
 
 func parseAmountCents(s string) int64 {
-	s = strings.TrimSpace(s)
-	if s == "" {
-		return 0
-	}
-	f, err := strconv.ParseFloat(s, 64)
-	if err != nil {
-		return 0
-	}
-	return int64(f * 100)
+	return en16931.ParseCents(s)
 }
 
 func parseRateBasisPoints(s string) int {
-	s = strings.TrimSpace(s)
-	if s == "" {
-		return 0
-	}
-	f, err := strconv.ParseFloat(s, 64)
-	if err != nil {
-		return 0
-	}
-	return int(f * 100)
+	return en16931.ParseRate(s)
 }

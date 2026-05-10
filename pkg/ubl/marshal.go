@@ -3,7 +3,6 @@ package ubl
 import (
 	"encoding/xml"
 	"fmt"
-	"strconv"
 
 	"github.com/tahayassine/facturx-go/pkg/en16931"
 )
@@ -442,19 +441,9 @@ func periodToUBL(p *en16931.InvoicingPeriod) *Period {
 }
 
 func centsToString(cents int64) string {
-	whole := cents / 100
-	frac := cents % 100
-	if frac < 0 {
-		frac = -frac
-	}
-	return strconv.FormatInt(whole, 10) + "." + fmt.Sprintf("%02d", frac)
+	return en16931.FormatCents(cents)
 }
 
 func rateBasisPointsToString(bp int) string {
-	whole := bp / 100
-	frac := bp % 100
-	if frac == 0 {
-		return strconv.Itoa(whole)
-	}
-	return strconv.Itoa(whole) + "." + fmt.Sprintf("%02d", frac)
+	return en16931.FormatRate(bp)
 }
