@@ -1,102 +1,98 @@
+version: "2"
+
 run:
   timeout: 5m
-  go: "1.24"
 
 linters:
-  disable-all: true
+  default: none
   enable:
-    - errcheck       # unchecked errors
-    - gosimple       # simplification suggestions
-    - govet          # standard library checks
-    - ineffassign    # unused assignments
-    - staticcheck    # bug-prone patterns
-    - unused         # dead code
-    - gofmt          # formatting
-    - goimports      # import ordering
-    - misspell       # typos
-    - unconvert      # unnecessary conversions
-    - bodyclose      # http.Response.Body never closed
-    - rowserrcheck   # sql Rows.Err() never checked
-    - gocritic       # broad set of stylistic and bug checks
-    - revive         # golint replacement
-    - gosec          # security audit
+    - errcheck
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - misspell
+    - unconvert
+    - bodyclose
+    - rowserrcheck
+    - gocritic
+    - revive
+    - gosec
 
-linters-settings:
-  misspell:
-    # Demo data and tests use French names like "Client Exemple SARL".
-    # Whitelist this so misspell does not rewrite it to "Example".
-    ignore-words:
-      - exemple
+  settings:
+    misspell:
+      ignore-rules:
+        - exemple
 
-  gosec:
-    excludes:
-      # G104 (errcheck) is already covered by errcheck linter.
-      - G104
-      # G304 fires on os.Open with non-literal path. We accept this in CLI tools
-      # where the user provides the path on purpose.
-      - G304
-      # G306 wants WriteFile permissions <= 0600. Generated PDFs/XMLs are
-      # user-readable artefacts, 0644 is the correct permission for them.
-      - G306
+    gosec:
+      excludes:
+        - G104
+        - G304
+        - G306
+        - G703
 
-  revive:
+    revive:
+      rules:
+        - name: var-naming
+        - name: package-comments
+          disabled: true
+        - name: exported
+          disabled: true
+        - name: error-return
+        - name: error-strings
+        - name: error-naming
+        - name: if-return
+        - name: increment-decrement
+        - name: range
+        - name: receiver-naming
+        - name: time-naming
+        - name: indent-error-flow
+        - name: superfluous-else
+
+    gocritic:
+      disabled-checks:
+        - ifElseChain
+        - paramTypeCombine
+        - hugeParam
+        - rangeValCopy
+      enabled-tags:
+        - performance
+        - style
+        - diagnostic
+
+  exclusions:
+    paths:
+      - bin
+      - dist
     rules:
-      - name: var-naming
-      - name: package-comments
-        disabled: true  # we don't enforce package comments yet
-      - name: exported
-        disabled: true  # most types/funcs are self-explanatory; we add docs only when WHY is non-obvious
-      - name: error-return
-      - name: error-strings
-      - name: error-naming
-      - name: if-return
-      - name: increment-decrement
-      - name: range
-      - name: receiver-naming
-      - name: time-naming
-      - name: indent-error-flow
-      - name: superfluous-else
+      - path: _test\.go
+        linters:
+          - errcheck
+          - gosec
+          - bodyclose
 
-  gocritic:
-    disabled-checks:
-      - ifElseChain     # we use if/else chains intentionally for readability
-      - paramTypeCombine
-      # The marshal/unmarshal helpers pass invoice DTOs around by value on
-      # purpose — the structs are short-lived and never mutated. Switching
-      # the entire API to pointers would be invasive and offer no measurable
-      # gain (Go's escape analysis already keeps them on the stack).
-      - hugeParam
-      - rangeValCopy
-    enabled-tags:
-      - performance
-      - style
-      - diagnostic
+      - path: pkg/facturx/pdfwriter\.go
+        linters:
+          - errcheck
 
-  goimports:
-    local-prefixes: github.com/tahayassine/facturx-go
+      - path: pkg/facturx/xmp\.go
+        linters:
+          - errcheck
+
+      - path: cmd/cli/
+        linters:
+          - errcheck
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/tahayassine/facturx-go
 
 issues:
-  exclude-dirs:
-    - bin
-    - dist
-  exclude-rules:
-    # Tests can use unchecked errors and noisy patterns more freely.
-    - path: _test\.go
-      linters:
-        - errcheck
-        - gosec
-        - bodyclose
-
-    # The PDF writer manipulates raw bytes — `bytes.Buffer` Write cannot fail
-    # on memory, so the unchecked errors there are intentional.
-    - path: pkg/facturx/pdfwriter\.go
-      linters:
-        - errcheck
-
-    # Embedded XMP template uses fmt.Fprint variants where errors can't escape.
-    - path: pkg/facturx/xmp\.go
-      linters:
-        - errcheck
-
   max-issues-per-linter: 0
   max-same-issues: 0

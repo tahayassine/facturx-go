@@ -1,4 +1,4 @@
-.PHONY: build test test-visual visual cover lint clean help
+.PHONY: build test test-visual visual bench cover lint clean help
 
 BIN_DIR := bin
 CLI_BIN := $(BIN_DIR)/facturx
@@ -11,6 +11,7 @@ help:
 	@echo "  make test          Run all unit tests"
 	@echo "  make test-visual   Run only the PDF visual structure tests"
 	@echo "  make visual        Generate sample PDFs to $(VISUAL_DIR) for manual review"
+	@echo "  make bench         Run benchmarks"
 	@echo "  make cover         Generate the coverage report"
 	@echo "  make lint          Run golangci-lint (must be installed)"
 	@echo "  make clean         Remove build artefacts"
@@ -32,6 +33,9 @@ visual:
 	@echo ""
 	@echo "Sample PDFs generated in $(VISUAL_DIR)"
 	@echo "Open them with: open $(VISUAL_DIR)"
+
+bench:
+	go test -bench=. -benchmem ./...
 
 cover:
 	go test -coverprofile=coverage.out ./...

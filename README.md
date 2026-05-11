@@ -6,6 +6,8 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/tahayassine/facturx-go.svg)](https://pkg.go.dev/github.com/tahayassine/facturx-go)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Go Version](https://img.shields.io/badge/Go-1.24+-00ADD8?logo=go)](https://go.dev/)
+[![Go Report Card](https://goreportcard.com/badge/github.com/tahayassine/facturx-go)](https://goreportcard.com/report/github.com/tahayassine/facturx-go)
+[![codecov](https://codecov.io/gh/tahayassine/facturx-go/graph/badge.svg)](https://codecov.io/gh/tahayassine/facturx-go)
 
 `facturx-go` is the first Go-native library for the French electronic
 invoicing reform (mandatory between September 2026 and September 2027).
